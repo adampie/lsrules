@@ -3,18 +3,22 @@
 Rules and blocklists for [Little Snitch](https://www.obdev.at/products/littlesnitch/), a macOS
 firewall. Little Snitch downloads them from the `main` branch and checks for updates.
 
+[![Add to Little Snitch](docs/subscribe.svg)](https://adampie.github.io/lsrules/)
+
 | File | Contents | URL |
 | --- | --- | --- |
 | [custom.lsrules](rules/custom.lsrules) | Shared rules, empty for now | `https://raw.githubusercontent.com/adampie/lsrules/main/rules/custom.lsrules` |
 
 ## Subscribe
 
-Both steps start in the sidebar of the Rules window and may ask for an administrator password.
+The button above opens a page with a link that fills in the address in Little Snitch. GitHub removes
+such links from a README, so the page is needed.
 
-- **Rules:** click the add button next to **Rule Groups**, choose a remote rule group and enter the
-  URL. Leave **Disable new allow rules** on, so that each new allow rule waits for review.
-- **Blocklist:** click the add button next to **Blocklists**, choose **Enter Blocklist URL...** and
-  enter the URL.
+To subscribe by hand, open the Rules window. In its sidebar, click the add button next to **Rule Groups**, choose a remote
+rule group and enter the URL. For a blocklist, click the add button next to **Blocklists** and choose
+**Enter Blocklist URL...**. Little Snitch may ask for an administrator password.
+
+Leave **Disable new allow rules** on, so that each new allow rule waits for review.
 
 ## Change a rule
 
