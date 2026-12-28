@@ -31,7 +31,7 @@ Leave **Disable new allow rules** on, so that each new allow rule waits for revi
    ```
 
    Entering the shell installs git hooks that run them on each commit. Without Nix, run
-   `python3 -m unittest discover -s tests` and `python3 scripts/check.py`.
+   `scripts/check.sh`, which downloads its linters on the first run.
 
 3. Open a pull request. Merging it publishes the change to every subscribed Mac.
 
@@ -41,5 +41,5 @@ A blocklist holds one domain per line and no comments. Each entry also blocks it
 
 This repository is public, so its rules show which apps and servers someone uses. Keep internal
 hosts, home network addresses, work apps and full Little Snitch backups out of it. The check refuses
-private addresses, common private domains, home folder paths and email addresses. It cannot
-recognise a private host on a public domain.
+private addresses, common private domains, home folder paths and email addresses, including in notes
+and descriptions. It cannot recognise a private host on a public domain.

@@ -11,11 +11,11 @@ permissions:
 
 jobs:
   check:
+    # The ruleset for main requires this name. A skipped job counts as passed, so add no condition.
     name: Check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - run: python3 -m unittest discover -s tests
-      - run: python3 scripts/check.py
+      - run: scripts/check.sh
