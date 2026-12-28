@@ -31,7 +31,7 @@ Leave **Disable new allow rules** on, so that each new allow rule waits for revi
    ```
 
    Entering the shell installs git hooks that run them on each commit. Without Nix, run
-   `python3 -m unittest discover -s tests` and `python3 scripts/check.py`.
+   `scripts/check.sh`, which downloads its linters on the first run.
 
 3. Open a pull request. Merging it publishes the change to every subscribed Mac.
 
