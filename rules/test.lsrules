@@ -1,0 +1,12 @@
+{
+  "name": "lsrules test",
+  "description": "Proves that the subscription works. Safe to disable or remove.",
+  "rules": [
+    {
+      "action": "deny",
+      "process": "/usr/bin/curl",
+      "remote-hosts": "example.com",
+      "notes": "Blocks curl from reaching example.com."
+    }
+  ]
+}
