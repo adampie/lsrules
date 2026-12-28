@@ -279,6 +279,180 @@
         "ssl.guardhub.info"
       ],
       "notes": "RTCGnaw card skimmer on Electrolux Australia and other shops, 2026-12-24. Control servers. Source: https://ohey.ca/research/christmas-2026-checkout-skimmers/"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "adoptionsanjose.com"
+      ],
+      "notes": "zotero-mcp-server package compromise, 2026-12-10. Control servers of the Mac malware. Source: https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "failproxy.space",
+        "nailproxy.space"
+      ],
+      "notes": "MIOU fake MCP servers and crypto tools on GitHub, 2026-12-07. Servers contacted by the loader, including on Macs. Source: https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "dfaf8516d2f8a5.app.lhr.life",
+        "b55045b7ed96a8.app.lhr.life",
+        "exclusive-ranked-seem-shapes.trycloudflare.com",
+        "093457f36dec71.app.lhr.life"
+      ],
+      "notes": "Malicious agent skills on skills.sh, 2026-12-22. More relays that also collect Mac system details. Source: https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "196135808be492.app.lhr.life",
+        "7feffc3d6d4b50.app.lhr.life"
+      ],
+      "notes": "HashiCorp CI incident, 2026-12-05. Tunnels that received stolen build secrets. Source: https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "chavejdiagnosticoib.com",
+        "chavejdiagnosticos.com",
+        "chavejdiagnosticopj.com",
+        "chavejverificacao.com",
+        "autodiagnosticopj.com",
+        "diagnosticoacesso.com",
+        "diagnosticonet.com",
+        "diagnosticoportal.com",
+        "clienteeusuario.com",
+        "usuariodeacesso.com",
+        "portalsessiondiagnostic.com",
+        "sessionstateanalyzer.com",
+        "websessiondiagnostic.com",
+        "conexaoliberada.com",
+        "conexaousuario.com",
+        "cloud-layer-labs.com",
+        "core-dataflow.com",
+        "global-route-hub.com",
+        "aureonwatchwes.com",
+        "chronvera.com",
+        "maisondutempsa.com",
+        "corsasedan.com",
+        "temprasedan.com",
+        "unosedan.com",
+        "dubaipordosul.com",
+        "floripapordosul.com",
+        "mikonospordosul.com",
+        "balneariopapordosul.com",
+        "globalfactwire.com",
+        "primepriefing.com",
+        "metricnewsdaily.com",
+        "axisreports.com",
+        "vertexlnsights.com",
+        "lumvinox.com",
+        "nexocra.com",
+        "vareltrix.com",
+        "zensatia.com",
+        "kyantos.com",
+        "kryzloa.com",
+        "olyxias.com",
+        "viacntora.com",
+        "thrysveo.com",
+        "zelsora.com",
+        "rubytavern.com",
+        "turboember.com",
+        "biosincronia.com",
+        "terrafluxo.com",
+        "veridiaecso.com",
+        "ecoluamen.com",
+        "sustentiahub.com",
+        "biodinamixnet.com",
+        "orizonverde.com",
+        "partbela.com"
+      ],
+      "notes": "Malicious Firefox add-ons aimed at Banco do Brasil customers, 2026-12-14. Control servers receiving passwords and cookies. Source: https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "fastthey.com",
+        "spmolli.com",
+        "digsgogo.com",
+        "dowclick.com",
+        "bliklinks.com",
+        "intucdn.com",
+        "cdn-typekit.com",
+        "difastlink.com",
+        "buzzpopclick.com",
+        "setpayto.pw",
+        "vchoisfa.com",
+        "billgchain.com"
+      ],
+      "notes": "Magento card skimmer that edits the store's security policy, 2026-12-07. Loader and card theft servers. Source: https://blog.report-uri.com/attackers-arent-removing-your-csp-theyre-editing-it/"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "wpopupmakerr.com",
+        "kiingxross.com"
+      ],
+      "notes": "Popup Maker and Kubio WordPress plugin compromise, 2026-12-13. Served scripts to site administrators' browsers. Source: https://ohey.ca/research/popup-maker-cronhealth-backdoor-prediction/"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "pay-relay.wordpressadmin001.workers.dev",
+        "pay-cloud.online",
+        "heliumcomedy.site",
+        "awscloud.live",
+        "jscdn.shop",
+        "jquerycloud.ink",
+        "lepointdevente.site",
+        "cdn-vevor.top",
+        "vevorcdn.site",
+        "cdn-etix.shop",
+        "ticketnet.site",
+        "staticjs.online",
+        "gstatic-cloud.online"
+      ],
+      "notes": "CompatSkim (Payhijack) card skimmer on VEVOR, SeatEngine and other shops, 2026-12-19. Loader and card theft servers. Source: https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "heliumcomedy.okokde28jjm.workers.dev",
+        "xzwqen.com",
+        "taruke.com",
+        "wqxzom.com",
+        "breezechat.nonoviraa.workers.dev",
+        "fk.meroovano.workers.dev",
+        "kghbghjg.xyz",
+        "donorprefect.net"
+      ],
+      "notes": "QuickFetch (KghRtc) card skimmers, earlier hosts, 2026-12-19. Loader, relay and backend servers. Source: https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "samsonite-static.s3.amazonaws.com",
+        "americantourister-static.s3.amazonaws.com",
+        "fwrd-static.s3.amazonaws.com",
+        "penns-static.s3.amazonaws.com",
+        "casadelaudio-static.s3.amazonaws.com",
+        "lascanas-static.s3.amazonaws.com",
+        "omegaxl-static.s3.amazonaws.com"
+      ],
+      "notes": "QuickFetch card skimmers, 2026-12-22. Storage buckets that served loaders, named after shops the report lists as targets. Source: https://sansec.io/research/quickfetch-supply-chain-attacks"
     }
   ]
 }
