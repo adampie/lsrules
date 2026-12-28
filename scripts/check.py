@@ -222,11 +222,10 @@ def check_blocklist(text):
     return check_list(text.split(), check_name)
 
 
-def check_file(path):
-    text = path.read_text(encoding="utf-8")
-    if path.suffix == ".lsrules":
+def check_content(suffix, text):
+    if suffix == ".lsrules":
         errors = check_lsrules(text)
-    elif path.suffix == ".txt":
+    elif suffix == ".txt":
         errors = check_blocklist(text)
     else:
         return ["expected a .lsrules or .txt file"]
@@ -249,7 +248,7 @@ def main():
         return 1
     failed = False
     for path in paths:
-        errors = check_file(path)
+        errors = check_content(path.suffix, path.read_text(encoding="utf-8"))
         failed = failed or bool(errors)
         print(f"{'FAIL' if errors else 'ok'} {path.relative_to(root)}")
         for error in errors:
