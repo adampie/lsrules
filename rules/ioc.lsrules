@@ -203,6 +203,82 @@
         "accommodate-titanium-managing-consistent.trycloudflare.com"
       ],
       "notes": "Malicious agent skills on skills.sh, 2026-12-21. Download hosts and relays that also collect Mac system details. Source: https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "cdn.loweclick.com",
+        "dearfoams.leusio99.workers.dev",
+        "zqwvex.com",
+        "vonuti.com",
+        "qvzxen.com",
+        "sugage.com",
+        "cuxjib.com",
+        "zjxwqa.com",
+        "gilisu.com",
+        "qzmxui.com",
+        "newrefcl.com"
+      ],
+      "notes": "QuickFetch (KghRtc) card skimmers, later victims, 2026-12-24. Loader and backend hosts the report ties to a named victim, such as ArrowPOS, Barnes & Noble and Supré. Source: https://ohey.ca/research/christmas-2026-checkout-skimmers/"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "transport.bonto.page",
+        "cdnjs.bonto.page",
+        "cc2.bonto.page",
+        "vue.bonto.page",
+        "f5ucdj.pages.dev"
+      ],
+      "notes": "PartyLine (ChatSDK) card skimmer on payment pages, 2026-12-24. Hosts that served the skimmer loader. Source: https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "spencersonline.online",
+        "bleufeu.cdn-etix.shop",
+        "buscalibre.online",
+        "willer-travel-com.jscdn.shop",
+        "tomcat-cloud.online",
+        "cdnjs.shop",
+        "cdnjs.ink",
+        "oss-nodejs.site"
+      ],
+      "notes": "CompatSkim (Payhijack) card skimmer on ticket sites and shops, 2026-12-24. Skimmer hosts and servers receiving stolen cards. Source: https://ohey.ca/research/christmas-2026-checkout-skimmers/"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "magadisi.com",
+        "setativve.com",
+        "suaelexy.com",
+        "kalnapolis.com",
+        "sallexyhub.com",
+        "niinjapost.com",
+        "aniolyzr.com",
+        "foxistog.com",
+        "synickspot.com",
+        "fontuse.com"
+      ],
+      "notes": "MasB card skimmer on Glamira and other Magento shops, 2026-12-24. Loader and data theft servers behind fake Stripe forms. Source: https://ohey.ca/research/christmas-2026-checkout-skimmers/"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "clarityws.org",
+        "imgindexer.com",
+        "wiciauth.com",
+        "rum-metrics.com",
+        "tawoauth.com",
+        "pogchatauth.com",
+        "ssl.guardhub.info"
+      ],
+      "notes": "RTCGnaw card skimmer on Electrolux Australia and other shops, 2026-12-24. Control servers. Source: https://ohey.ca/research/christmas-2026-checkout-skimmers/"
     }
   ]
 }
