@@ -2,3 +2,7 @@ __pycache__/
 .DS_Store
 *.lsbackup
 *.xpl
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+.pre-commit-config.yaml

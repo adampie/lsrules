@@ -1,4 +1,5 @@
-Run `python3 -m unittest discover -s tests` and `python3 scripts/check.py` before committing.
+Run `devenv test` before committing: it runs every hook and check. Without Nix, run
+`python3 -m unittest discover -s tests` and `python3 scripts/check.py`, which is what CI runs.
 
 This repository is public, and Little Snitch applies whatever reaches `main`. Read "Keep private" in
 [README.md](README.md) before adding a rule. Leave merging to Adam.
