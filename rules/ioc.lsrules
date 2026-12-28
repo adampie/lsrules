@@ -1,0 +1,45 @@
+{
+  "name": "Indicators of compromise (IOC)",
+  "description": "Blocks attacker domains named in public incident reports. Each rule links to its source. From github.com/adampie/lsrules.",
+  "rules": [
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "actlynotmalwaresite.ddns.net",
+        "absolutelynotmalwaresite.workers.dev"
+      ],
+      "notes": "AdalFlow PyPI compromise, 2026-12-24. Payload and data theft servers. Source: https://github.com/SylphAI-Inc/AdalFlow/issues/532"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "bigbullmarketing.com",
+        "topadi.com",
+        "libgyjka.top",
+        "hgnklghtu.top",
+        "userway-static.s3.amazonaws.com"
+      ],
+      "notes": "UserWay widget card skimmer, 2026-12-17. Control, test, relay and loader hosts. Source: https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "selusogrowh.com",
+        "northbridgeads.com",
+        "anthorpic.workers.dev",
+        "sentry-34c.workers.dev",
+        "amoneg.com",
+        "gfhiko.xyz",
+        "gop4y.xyz",
+        "liveghotbfg.top",
+        "wxqzav.com",
+        "rafuhu.com",
+        "qjvuxi.com"
+      ],
+      "notes": "QuickFetch card skimmers, including DigiCert, 2026-12-22. Servers, and loader domains the report ties to a named victim. Source: https://sansec.io/research/quickfetch-supply-chain-attacks"
+    }
+  ]
+}

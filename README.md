@@ -8,6 +8,7 @@ firewall. Little Snitch downloads them from the `main` branch and checks for upd
 | File | Contents | URL |
 | --- | --- | --- |
 | [custom.lsrules](rules/custom.lsrules) | Shared rules, empty for now | `https://raw.githubusercontent.com/adampie/lsrules/main/rules/custom.lsrules` |
+| [ioc.lsrules](rules/ioc.lsrules) | Attacker domains from public incident reports | `https://raw.githubusercontent.com/adampie/lsrules/main/rules/ioc.lsrules` |
 
 ## Subscribe
 
