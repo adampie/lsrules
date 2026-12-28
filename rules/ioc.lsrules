@@ -293,7 +293,9 @@
         "q1ls1ho9x7wsxlu.icu",
         "p55abnw2pnsz0bo.icu",
         "1y69gy2mdzaltz1.icu",
-        "gm38duxoihbmy5o.icu"
+        "gm38duxoihbmy5o.icu",
+        "l7bcsnwc7nzr3uo.icu",
+        "ios-hack.icu"
       ],
       "notes": "OPTIMJACK compromise of Optimizely Web scripts, 2026-11-16. Card and crypto theft server, script loaders and iOS exploit hosts. Source: https://threatdefence.com/article/optimizely-web-experimentation-malicious-javascript-hunting"
     }
