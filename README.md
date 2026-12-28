@@ -21,12 +21,14 @@ Both steps start in the sidebar of the Rules window and may ask for an administr
 
 1. Edit a file in `rules/` or `blocklists/`. Little Snitch documents the
    [.lsrules format](https://help.obdev.at/littlesnitch7/admin-lsrules-file-format).
-2. Run the checks:
+2. Run the checks from the [devenv](https://devenv.sh) shell:
 
    ```sh
-   python3 -m unittest discover -s tests
-   python3 scripts/check.py
+   devenv shell check
    ```
+
+   Entering the shell installs git hooks that run them on each commit. Without Nix, run
+   `python3 -m unittest discover -s tests` and `python3 scripts/check.py`.
 
 3. Open a pull request. Merging it publishes the change to every subscribed Mac.
 
