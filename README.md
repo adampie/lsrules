@@ -5,8 +5,7 @@ firewall. Little Snitch downloads them from the `main` branch and checks for upd
 
 | File | Contents | URL |
 | --- | --- | --- |
-| [test.lsrules](rules/test.lsrules) | Stops `curl` reaching `example.com`, to prove the subscription works | `https://raw.githubusercontent.com/adampie/lsrules/main/rules/test.lsrules` |
-| [custom.txt](blocklists/custom.txt) | Domains blocked for every app, starting with `example.org` as a test | `https://raw.githubusercontent.com/adampie/lsrules/main/blocklists/custom.txt` |
+| [custom.lsrules](rules/custom.lsrules) | Shared rules, empty for now | `https://raw.githubusercontent.com/adampie/lsrules/main/rules/custom.lsrules` |
 
 ## Subscribe
 
