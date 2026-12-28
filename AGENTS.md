@@ -5,4 +5,5 @@ This repository is public, and Little Snitch applies whatever reaches `main`. Re
 [README.md](README.md) before adding a rule. Leave merging to Adam.
 
 Add an allow rule only when Adam asks for it, and make it as narrow as the app permits. Copy a
-third-party rule only after reading it. Add each new file to the table in the README.
+third-party rule only after reading it. Add each new file to the table in the README and to
+`docs/index.html`, which GitHub Pages publishes.
