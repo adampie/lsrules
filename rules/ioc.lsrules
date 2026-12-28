@@ -158,6 +158,51 @@
         "cloudsendhub.com"
       ],
       "notes": "macOS ClickFix pages that install password stealers, 2026-08-05. Source: https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "dl.deployreport.io",
+        "sfqt6.com"
+      ],
+      "notes": "pyxcp package compromise and related GitHub malware, 2026-12-23. Payload server and injected browser loader. Source: https://socket.dev/blog/pyxcp-compromise"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "staticwebhelp.com",
+        "webstatichelp.com",
+        "cdn-apihub.org",
+        "edge-webcache.buzz",
+        "whflarewatch.buzz",
+        "whbeaconloop.bond",
+        "whsparkrelay.cfd",
+        "whturretgrid.buzz",
+        "whboltgauge.bond",
+        "whcablesync.cfd",
+        "whstaticnode.buzz",
+        "whcachesync.bond",
+        "whapirelay.cfd"
+      ],
+      "notes": "Fake Rust game Chrome extensions, 2026-12-23. Servers receiving stolen Steam sessions. Source: https://socket.dev/blog/rust-steam-chrome-extensions"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "relay-sync-oxc.surge.sh",
+        "next-sdk.surge.sh",
+        "vercel-react-kit.surge.sh",
+        "shadcn-tokens-ui.surge.sh",
+        "ai-video-gen-kit.surge.sh",
+        "mcp-server-pro.surge.sh",
+        "cursor-rules-hub.surge.sh",
+        "temporarily-handhelds-cornell-standards.trycloudflare.com",
+        "accommodate-titanium-managing-consistent.trycloudflare.com"
+      ],
+      "notes": "Malicious agent skills on skills.sh, 2026-12-21. Download hosts and relays that also collect Mac system details. Source: https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
     }
   ]
 }
