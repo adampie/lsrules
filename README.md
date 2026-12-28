@@ -41,5 +41,5 @@ A blocklist holds one domain per line and no comments. Each entry also blocks it
 
 This repository is public, so its rules show which apps and servers someone uses. Keep internal
 hosts, home network addresses, work apps and full Little Snitch backups out of it. The check refuses
-private addresses, common private domains, home folder paths and email addresses. It cannot
-recognise a private host on a public domain.
+private addresses, common private domains, home folder paths and email addresses, including in notes
+and descriptions. It cannot recognise a private host on a public domain.

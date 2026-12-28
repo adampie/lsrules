@@ -9,6 +9,8 @@ import check
 
 GOOD = {"action": "allow", "process": "/usr/bin/curl", "remote-hosts": "example.com"}
 
+DENY_ALL = {"action": "deny", "process": "any", "remote-hosts": None, "remote": "any"}
+
 
 def group(**changes):
     rule = {
@@ -27,7 +29,10 @@ class RuleTests(unittest.TestCase):
             {"remote-hosts": None, "remote": "local-net", "process": "any"},
             {"remote-hosts": None, "remote-addresses": "1.1.1.1, 8.8.8.0/24"},
             {"remote-hosts": None, "remote-addresses": "8.8.8.0-8.8.8.9"},
-            {"process": "any", "remote-hosts": None, "remote": "any", "action": "deny"},
+            {**DENY_ALL, "ports": "23"},
+            {**DENY_ALL, "direction": "incoming"},
+            {"remote-hosts": None, "remote-addresses": "2606:4700::/32"},
+            {"notes": "Resolver 1.1.1.1, added at 12:30:45. Local use, version 2.0"},
         ]
         for changes in cases:
             with self.subTest(changes):
@@ -49,6 +54,16 @@ class RuleTests(unittest.TestCase):
             {"remote-hosts": None, "remote-addresses": "100.64.0.1"},
             {"remote-hosts": None, "remote-addresses": "8.8.8.9-8.8.8.0"},
             {"remote-hosts": None, "remote": "any", "process": "any"},
+            DENY_ALL,
+            {"remote-hosts": None, "remote-addresses": "0.0.0.0/0"},
+            {"remote-hosts": None, "remote-addresses": "::/0"},
+            {"remote-hosts": None, "remote-addresses": "2000::/3"},
+            {"remote-hosts": None, "remote-addresses": "192.0.0.0/8"},
+            {"remote-hosts": None, "remote-addresses": "1.0.0.0-223.255.255.255"},
+            {"notes": "My NAS is 192.168.1.5."},
+            {"notes": "Uses 10.0.0.0/8"},
+            {"notes": "Router at fd00::1"},
+            {"notes": "Talks to nas.local"},
             {"remote-hosts": ["example.com", "example.com"]},
             {"ports": "70000"},
             {"ports": 443},
@@ -67,6 +82,10 @@ class RuleTests(unittest.TestCase):
         ):
             with self.subTest(text):
                 self.assertNotEqual(check.check_lsrules(text), [])
+
+    def test_refuses_private_descriptions(self):
+        text = json.dumps({"name": "n", "description": "For nas.local", "rules": []})
+        self.assertNotEqual(check.check_lsrules(text), [])
 
     def test_private_text(self):
         for text in ("/Users/someone/bin/x", "someone@example.com"):

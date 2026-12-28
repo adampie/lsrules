@@ -28,6 +28,29 @@ NAME = re.compile(rf"{LABEL}(\.{LABEL})+")
 PRIVATE_NAME = re.compile(
     r"\.(ts\.net|local|lan|internal|intranet|corp|home|home\.arpa)$"
 )
+PRIVATE_NAME_IN_TEXT = re.compile(
+    r"[\w-]\.(ts\.net|local|lan|internal|intranet|corp|home|home\.arpa)(?![\w-]|\.\w)",
+    re.IGNORECASE,
+)
+ADDRESS_IN_TEXT = re.compile(
+    r"(?<![\w.:])(\d{1,3}(?:\.\d{1,3}){3}(?!\.?\d)|[0-9a-f]*:[0-9a-f:]*:[0-9a-f]*)",
+    re.IGNORECASE,
+)
+PRIVATE_NETWORKS = [
+    ipaddress.ip_network(network)
+    for network in (
+        "10.0.0.0/8",
+        "100.64.0.0/10",
+        "127.0.0.0/8",
+        "169.254.0.0/16",
+        "172.16.0.0/12",
+        "192.168.0.0/16",
+        "::1/128",
+        "2001:db8::/32",
+        "fc00::/7",
+        "fe80::/10",
+    )
+]
 PRIVATE_TEXT = re.compile(
     r"/Users/|/home/|\.ts\.net\b|[\w.+-]+@[\w-]+\.[a-z]{2,}", re.IGNORECASE
 )
@@ -50,14 +73,32 @@ def check_address(value):
             first, last = (ipaddress.ip_address(p.strip()) for p in value.split("-"))
             if first.version != last.version or first > last:
                 return [f"{value!r} is not a valid range"]
-            ends = [first, last]
         else:
-            ends = [ipaddress.ip_network(value.strip())]
+            network = ipaddress.ip_network(value.strip())
+            first, last = network[0], network[-1]
     except ValueError:
         return [f"{value!r} is not an address or range"]
-    if any(not end.is_global for end in ends):
-        return [f"{value!r} is not a public address, and this repository is public"]
+    if not (first.is_global and last.is_global) or any(
+        first <= network[-1] and network[0] <= last
+        for network in PRIVATE_NETWORKS
+        if network.version == first.version
+    ):
+        return [f"{value!r} includes addresses that are not public"]
     return []
+
+
+def check_text(value):
+    errors = []
+    if PRIVATE_NAME_IN_TEXT.search(value):
+        errors.append(f"{value!r} contains a private name")
+    for match in ADDRESS_IN_TEXT.finditer(value):
+        try:
+            address = ipaddress.ip_address(match.group())
+        except ValueError:
+            continue
+        if not address.is_global:
+            errors.append(f"{value!r} contains a private address")
+    return errors
 
 
 def check_list(values, check):
@@ -104,6 +145,8 @@ def check_rule(rule):
     for key in ("protocol", "notes"):
         if key in rule and not isinstance(rule[key], str):
             errors.append(f"{key} must be a string")
+    if isinstance(rule.get("notes"), str):
+        errors += check_text(rule["notes"])
     if "ports" in rule:
         errors += check_ports(rule["ports"])
 
@@ -124,12 +167,16 @@ def check_rule(rule):
     else:
         errors += check_list([value] if isinstance(value, str) else value, check_name)
 
-    if (
-        rule.get("action") == "allow"
-        and rule.get("process") == "any"
-        and value == "any"
-    ):
-        errors.append("allows every process to reach every server")
+    if rule.get("process") == "any" and value == "any":
+        if rule.get("action") == "allow":
+            errors.append("allows every process to reach every server")
+        elif (
+            rule.get("action") == "deny"
+            and rule.get("direction") != "incoming"
+            and rule.get("ports", "any") == "any"
+            and rule.get("protocol", "any") == "any"
+        ):
+            errors.append("cuts every process off from every server")
     return errors
 
 
@@ -152,6 +199,9 @@ def check_lsrules(text):
     for key in ("name", "description"):
         if not isinstance(group.get(key), str) or not group[key].strip():
             errors.append(f"{key} is missing")
+    for key in sorted(TEXT_KEYS & set(group)):
+        if isinstance(group[key], str):
+            errors += check_text(group[key])
     if not ({"rules"} | set(DENIED_KEYS)) & set(group):
         errors.append("contains no rules")
     for key, kind in DENIED_KEYS.items():
