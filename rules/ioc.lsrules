@@ -40,6 +40,124 @@
         "qjvuxi.com"
       ],
       "notes": "QuickFetch card skimmers, including DigiCert, 2026-12-22. Servers, and loader domains the report ties to a named victim. Source: https://sansec.io/research/quickfetch-supply-chain-attacks"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "www.fastsafecheck.com"
+      ],
+      "notes": "Airbyte tampered Docker images, 2026-11-25. Data theft server. Source: https://airbyte.com/blog/advisory-for-open-source"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "silverbullet.icu"
+      ],
+      "notes": "Chainstack incident, 2026-10. Second-stage script host. Source: https://chainstack.com/security-incident-nov-2026/"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "euploading.com"
+      ],
+      "notes": "HashiCorp CI incident, 2026-12-05. Listed as an indicator by HashiCorp. Source: https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "plains-roof-anybody-seasons.trycloudflare.com"
+      ],
+      "notes": "Dosu incident, 2026-11-02. Tunnel used to capture credentials. Source: https://dosu.dev/security/incident-2026-11-02"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "3-212-63-55.sslip.io"
+      ],
+      "notes": "Northflank incident, 2026-10-30. Attacker Git server. Source: https://northflank.com/blog/incident-report-october-30-security-incident"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "login-1password.com",
+        "lon-pass-word.com",
+        "onepass-word.com",
+        "1passwod.net",
+        "lpasswod.com",
+        "1passwords.co",
+        "1possword.com",
+        "one-passw0rd.com",
+        "on-pass-word.com",
+        "0nepass-word.com",
+        "signin-1psswoord.com",
+        "on-pssword.com",
+        "1pass-wrd.com"
+      ],
+      "notes": "1Phish campaign, fake 1Password sign-in pages, 2025-09 to 2026-02. Source: https://securitylabs.datadoghq.com/articles/hook-line-vault-a-deep-dive-into-1phish/"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "aquasecurtiy.org",
+        "checkmarx.zone",
+        "models.litellm.cloud",
+        "tdtqy-oyaaa-aaaae-af2dq-cai.raw.icp0.io",
+        "championships-peoples-point-cassette.trycloudflare.com",
+        "investigation-launches-hearings-copying.trycloudflare.com",
+        "souls-entire-defined-routes.trycloudflare.com"
+      ],
+      "notes": "TeamPCP compromise of LiteLLM, Trivy and KICS, 2026-03. Data theft and control servers. Source: https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "awqhnjewqjkl.icu",
+        "pypi-get.com",
+        "js-mirror.com",
+        "npm-cache.com"
+      ],
+      "notes": "ChainDrop npm worm, 2026-08. Control servers. Source: https://unit42.paloaltonetworks.com/chaindrop-npm-worm-analysis/"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "sfrclak.com",
+        "callnrwise.com"
+      ],
+      "notes": "Axios npm compromise, 2026-03-31. Control server and a related indicator. Source: https://unit42.paloaltonetworks.com/axios-supply-chain-attack/"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "applefilevault.com",
+        "apricotfilepoint.com",
+        "bananafastfile.com",
+        "cloudfilebridge.com",
+        "filecedarwallet.online",
+        "filecopperbasket.sbs",
+        "filecrimsonsignal.online",
+        "filemarblegarden.sbs",
+        "fileoceanhammer.sbs",
+        "filerubyfolder.sbs",
+        "filevelvettractor.sbs",
+        "lemonfilewave.com",
+        "limefilescope.com",
+        "mangocloudfile.com",
+        "orangesmartfile.com",
+        "syncdatavault.com",
+        "cloudsendhub.com"
+      ],
+      "notes": "macOS ClickFix pages that install password stealers, 2026-08-05. Source: https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/"
     }
   ]
 }
