@@ -54,6 +54,45 @@ PRIVATE_NETWORKS = [
 PRIVATE_TEXT = re.compile(
     r"/Users/|/home/|\.ts\.net\b|[\w.+-]+@[\w-]+\.[a-z]{2,}", re.IGNORECASE
 )
+SHARED_PLATFORMS = {
+    "amazonaws.com",
+    "app.lhr.life",
+    "azurewebsites.net",
+    "blob.core.windows.net",
+    "bonto.page",
+    "cloudfront.net",
+    "ddns.net",
+    "duckdns.org",
+    "firebaseapp.com",
+    "github.io",
+    "herokuapp.com",
+    "icp0.io",
+    "lhr.life",
+    "netlify.app",
+    "ngrok-free.app",
+    "ngrok.io",
+    "nip.io",
+    "onrender.com",
+    "pages.dev",
+    "r2.dev",
+    "raw.icp0.io",
+    "s3.amazonaws.com",
+    "sslip.io",
+    "surge.sh",
+    "theworkpc.com",
+    "trycloudflare.com",
+    "vercel.app",
+    "web.app",
+    "workers.dev",
+}
+DEFAULTS = {
+    "via": "any",
+    "ports": "any",
+    "protocol": "any",
+    "direction": "outgoing",
+    "priority": "regular",
+    "disabled": False,
+}
 PORTS = re.compile(r"\d+(-\d+)?(\s*,\s*\d+(-\d+)?)*")
 
 
@@ -110,6 +149,61 @@ def check_list(values, check):
         if value in seen:
             errors.append(f"{value!r} is listed twice")
         seen.add(value)
+    return errors
+
+
+def rule_scope(rule):
+    return json.dumps(
+        {
+            key: value
+            for key, value in rule.items()
+            if key != "notes" and key not in REMOTE_KEYS and value != DEFAULTS.get(key)
+        },
+        sort_keys=True,
+    )
+
+
+BLOCK_ALL = rule_scope({"action": "deny", "process": "any"})
+
+
+def named_remotes(group):
+    sources = [("", BLOCK_ALL, "denied-remote-", group)]
+    rules = group.get("rules")
+    for number, rule in enumerate(rules if isinstance(rules, list) else [], 1):
+        if isinstance(rule, dict):
+            sources.append((f"rule {number}", rule_scope(rule), "remote-", rule))
+    for place, scope, prefix, source in sources:
+        for kind in ("domains", "hosts"):
+            values = source.get(prefix + kind, [])
+            for name in values if isinstance(values, list) else [values]:
+                if isinstance(name, str):
+                    yield place or prefix + kind, scope, kind, name
+
+
+def check_overlaps(entries):
+    entries = list(entries)
+    first = {}
+    for place, scope, kind, name in entries:
+        first.setdefault((scope, kind, name), place)
+    errors = []
+    for place, scope, kind, name in entries:
+        if kind == "domains" and scope == BLOCK_ALL and name in SHARED_PLATFORMS:
+            errors.append(
+                f"{place}: {name!r} is a shared platform, so list the exact host"
+            )
+        same = first[scope, kind, name]
+        if same != place:
+            errors.append(f"{place}: {name!r} is already in {same}")
+            continue
+        labels = name.split(".")
+        start = 1 if kind == "domains" else 0
+        for parent in (".".join(labels[i:]) for i in range(start, len(labels))):
+            wider = first.get((scope, "domains", parent))
+            if wider:
+                errors.append(
+                    f"{place}: {name!r} is already covered by {parent!r} in {wider}"
+                )
+                break
     return errors
 
 
@@ -215,11 +309,14 @@ def check_lsrules(text):
         errors += [f"rule {number}: {error}" for error in check_rule(rule)]
         if rule in rules[: number - 1]:
             errors.append(f"rule {number}: repeats an earlier rule")
-    return errors
+    return errors + check_overlaps(named_remotes(group))
 
 
 def check_blocklist(text):
-    return check_list(text.split(), check_name)
+    names = text.split()
+    return check_list(names, check_name) + check_overlaps(
+        ("blocklist", BLOCK_ALL, "domains", name) for name in names
+    )
 
 
 def check_content(suffix, text):

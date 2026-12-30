@@ -93,6 +93,85 @@ class RuleTests(unittest.TestCase):
                 self.assertTrue(check.PRIVATE_TEXT.search(text))
 
 
+def deny(domains, **changes):
+    return {
+        "action": "deny",
+        "process": "any",
+        "remote-domains": domains,
+        **changes,
+    }
+
+
+def rules(*items, **changes):
+    return json.dumps(
+        {"name": "n", "description": "d", "rules": list(items), **changes}
+    )
+
+
+class OverlapTests(unittest.TestCase):
+    def test_accepts(self):
+        hosts = {"action": "deny", "process": "any", "remote-hosts": "example.com"}
+        cases = [
+            rules(deny("a.example.com"), deny("b.example.com")),
+            rules(deny("example.com"), deny("notexample.com")),
+            rules(deny("example.com"), deny("a.example.com", action="allow")),
+            rules(deny("example.com", ports="23"), deny("a.example.com")),
+            rules(deny("example.com", disabled=True), deny("a.example.com")),
+            rules(hosts, deny("a.example.com")),
+            rules(deny("bad.workers.dev"), deny("worse.workers.dev")),
+            rules(deny("github.io", process="/usr/bin/curl")),
+            rules(deny("github.io", action="allow", process="/usr/bin/curl")),
+        ]
+        for text in cases:
+            with self.subTest(text):
+                self.assertEqual(check.check_lsrules(text), [])
+
+    def test_refuses(self):
+        hosts = {"action": "deny", "process": "any", "remote-hosts": "a.example.com"}
+        covered = "'a.example.com' is already covered by 'example.com' in"
+        cases = [
+            (
+                rules(deny("example.com"), deny(["example.com", "example.org"])),
+                "rule 2: 'example.com' is already in rule 1",
+            ),
+            (
+                rules(deny("example.com"), deny("a.example.com")),
+                f"rule 2: {covered} rule 1",
+            ),
+            (
+                rules(deny("a.example.com"), deny("example.com")),
+                f"rule 1: {covered} rule 2",
+            ),
+            (
+                rules(deny(["a.example.com", "example.com"])),
+                f"rule 1: {covered} rule 1",
+            ),
+            (
+                rules(deny("example.com", via="any"), deny("a.example.com")),
+                f"rule 2: {covered} rule 1",
+            ),
+            (rules(hosts, deny("example.com")), f"rule 1: {covered} rule 2"),
+            (
+                rules(
+                    deny("a.example.com"), **{"denied-remote-domains": ["example.com"]}
+                ),
+                f"rule 1: {covered} denied-remote-domains",
+            ),
+            (
+                rules(deny("workers.dev")),
+                "rule 1: 'workers.dev' is a shared platform, so list the exact host",
+            ),
+        ]
+        for text, error in cases:
+            with self.subTest(text):
+                self.assertEqual(check.check_lsrules(text), [error])
+
+    def test_survives_malformed_rules(self):
+        for text in (rules("x"), rules(deny([1, None])), rules(deny({"a": 1}))):
+            with self.subTest(text):
+                self.assertNotEqual(check.check_lsrules(text), [])
+
+
 class BlocklistTests(unittest.TestCase):
     def test_accepts(self):
         self.assertEqual(check.check_blocklist("example.com\nads.example.org\n"), [])
@@ -104,6 +183,8 @@ class BlocklistTests(unittest.TestCase):
             "example.com\nexample.com",
             "nas.local",
             "Example.com",
+            "example.com\nads.example.com",
+            "workers.dev",
         ):
             with self.subTest(text):
                 self.assertNotEqual(check.check_blocklist(text), [])
