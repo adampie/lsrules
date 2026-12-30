@@ -516,6 +516,46 @@
         "mops.to"
       ],
       "notes": "Hacked game download sites, including Vimm's Lair, that served a Windows bot, 2026-12-22. Control servers named in the bot. Source: https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "boy-excess7jno.org",
+        "danger0fanzmo7.io",
+        "drastic5myth9o.net",
+        "fancyseed53gj2.com",
+        "filmstrike88xz.com",
+        "kq7bstractfluid.info",
+        "legal3djpullij.com",
+        "po5ntxjjrapidp.org",
+        "rate4base3xxf3.com",
+        "spiceperf9ctpxwx.net",
+        "eavalidaddi2te.net",
+        "friendt3ibeaugust.net",
+        "3cmelodybeginy.com",
+        "pony47couchmso.org",
+        "flnlwx.cc",
+        "hudiea.cc",
+        "feidud.cc",
+        "chlmbt.cc"
+      ],
+      "notes": "P7 iPhone stealer that hides its server list in logo images, 2026-12-29. Servers receiving stolen passwords, crypto wallet data and messages. Source: https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "usuario.mdfiscal.com",
+        "intranet.bupcartorios.com",
+        "rect.edgefiscal.com",
+        "infra.grupoatpv.com",
+        "fl.mvfiscal.com",
+        "edata.psmassessoria.com",
+        "intra.lpcontabil.com",
+        "estoque.lojalumaia.store"
+      ],
+      "notes": "Fake Microsoft updates that install a banking theft browser extension on Windows, 2026-12-29. Listed as indicators by Fortinet, including a control server. Source: https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data"
     }
   ]
 }
