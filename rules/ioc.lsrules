@@ -556,6 +556,14 @@
         "estoque.lojalumaia.store"
       ],
       "notes": "Fake Microsoft updates that install a banking theft browser extension on Windows, 2026-12-29. Listed as indicators by Fortinet, including a control server. Source: https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "i29622109f2cf.workers.dev"
+      ],
+      "notes": "IronWallet MCP server npm compromise, 2026-12-29. Servers receiving stolen API keys, environment secrets and wallet tokens. Source: https://safedep.io/blog/ironwallet-mcp-server-release-hijack"
     }
   ]
 }
