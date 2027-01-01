@@ -564,6 +564,32 @@
         "i29622109f2cf.workers.dev"
       ],
       "notes": "IronWallet MCP server npm compromise, 2026-12-29. Servers receiving stolen API keys, environment secrets and wallet tokens. Source: https://safedep.io/blog/ironwallet-mcp-server-release-hijack"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "apple-dns-relay.com"
+      ],
+      "notes": "Altered Adgebra ad script that loaded iPhone attack code on news sites, 2026-12-09. Server that sent the attack code. Source: https://www.infohawk.com/news/2026-12-30-adgebra-iphone-malware"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "cdnjsdelivr.beer",
+        "enter-pverif-code.info"
+      ],
+      "notes": "Aeternum Windows malware that reads its server address from a blockchain, 2026-12-31. Control servers. Source: https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "legsotier.us",
+        "reservedljsu1.my"
+      ],
+      "notes": "ClearFake malware that reads its download addresses from a blockchain, 2026-12-31. Servers for the malware files. Source: https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/"
     }
   ]
 }
