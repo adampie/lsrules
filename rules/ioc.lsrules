@@ -590,6 +590,122 @@
         "reservedljsu1.my"
       ],
       "notes": "ClearFake malware that reads its download addresses from a blockchain, 2026-12-31. Servers for the malware files. Source: https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "2tk1o2d6xrebzjo.icu",
+        "lzios.shop",
+        "qd.scriptcachehub.com",
+        "qd.typescripthub.com",
+        "googoleapi.help",
+        "fk-94e.pages.dev",
+        "vaultcheck.net",
+        "176-65-144-135.sslip.io",
+        "g1ha.lol",
+        "tgpldgfbchfjshfbvb.icu",
+        "claudflares.com",
+        "she-g8f.pages.dev",
+        "zdjz.pages.dev",
+        "javascript.skin",
+        "goodgoodman.it.com",
+        "land.k8n8.shop",
+        "kland.75511.site",
+        "googlefonts.cc",
+        "topic-developer.com",
+        "23-137-251-169.nip.io",
+        "c2.sould.me",
+        "777.dotglj.top"
+      ],
+      "notes": "DarkSword and Coruna iPhone attack code on hacked bank, government and news sites, 2026-12-30. Hosts that served the attack code, limited to those the report ties to a named site. Source: https://reconx.io/research/darksword-iphone-hack-infected-websites"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "system-utility.blackpearlevents.com.ng"
+      ],
+      "notes": "Fake Model Context Protocol packages on PyPI and npm, 2026-12-29. Host of the second-stage wallet stealer, including for Macs. Source: https://www.stepsecurity.io/blog/malicious-mcp-packages-pypi-two-wallet-stealer-campaigns"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "k-litepackage.com",
+        "klite-codec.com",
+        "furni-works.cc",
+        "hostanalytics.cc",
+        "www.nvidbroadcast.com"
+      ],
+      "notes": "Fake download sites for K-Lite Codec Pack and NVIDIA Broadcast that install HijackLoader on Windows, 2026-12-31. Lure sites and control servers. Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-HijackLoader-SnappyClient-activity.txt and https://isc.sans.edu/diary/33666"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "pojijaca.top"
+      ],
+      "notes": "Encore Windows malware that hijacks AI coding assistants, 2026-12-31. Control and download server. Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-Encore-Windows-Malware-hijacks-AI-Coding-Assistant-Traffic.txt"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "forjaconversorpdf.online",
+        "teal-fly-878533.hostingersite.com",
+        "fidtecnologia.online",
+        "academetricsecurity.tech",
+        "brtecnologia.online",
+        "cdnmaanger.com",
+        "ebsinformatica.pro",
+        "mhdparticipacoes.com",
+        "ti-next.cloud",
+        "updateeasy.online"
+      ],
+      "notes": "Fake PDF converters that install a remote control agent on Windows, 2026-12-31. Lure, installer and control servers. Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-unsigned-SysCore-agent-activity.txt and https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-Document-Converter-HTA-Activity-Delivering-Custom-RMM-binaries.txt"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "gearstechlow.blob.core.windows.net",
+        "cloudmint.blob.core.windows.net",
+        "tracemesh.blob.core.windows.net",
+        "devanvil.blob.core.windows.net",
+        "servpackage.com",
+        "updateng.southcentralus.cloudapp.azure.com",
+        "updapi.centralus.cloudapp.azure.com",
+        "msdocker.centralus.cloudapp.azure.com",
+        "localweb.centralus.cloudapp.azure.com"
+      ],
+      "notes": "Fake IT support calls that install SynkLoader on Windows, 2026-12-10. Staging, data theft and control servers. Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "canvases.ink",
+        "rojotoolss.lol",
+        "roboard.net",
+        "heistgames.org",
+        "vibes-effecting.vercel.app",
+        "lol-five-orpin.vercel.app",
+        "boy-topaz.vercel.app"
+      ],
+      "notes": "Malicious Roblox and AI coding apps in a desktop app store, 2026-12-30. Control, payload and data theft servers, and the publisher's site. Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-30-Malicious-desktop-store-apps.txt"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "keywordstatic.com",
+        "fitrecorscs.help",
+        "fltrecorscs.help",
+        "oconlrol.help",
+        "farecosdc.help"
+      ],
+      "notes": "ClickFix pages that install a Node.js backdoor on Windows, 2026-12-07. Script, installer and control servers. Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-18-ClickFix-pushes-malicious-MSI-for-Node_js-backdoor.txt"
     }
   ]
 }
